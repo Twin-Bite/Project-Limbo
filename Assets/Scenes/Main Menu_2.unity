@@ -130,13 +130,15 @@ GameObject:
   - component: {fileID: 722318}
   - component: {fileID: 722320}
   - component: {fileID: 722319}
+  - component: {fileID: 722322}
+  - component: {fileID: 722321}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &722318
 RectTransform:
   m_ObjectHideFlags: 0
@@ -196,6 +198,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 722317}
   m_CullTransparentMesh: 1
+--- !u!225 &722321
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722317}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &722322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f425c39b5ae197145ba857d42c663c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeBehaviour
+  selectType: 0
+  fadingPanel: {fileID: 722321}
+  modifyOtherCanvasGroup: 1
+  inOut: 0
+  onStart: 0
+  startFadeIn: 0
+  startFadeOut: 0
+  fadingSpeed: 1
+  delay: 0
+  endDelay: 2
+  selectEase: 0
+  fadingPanelPosition: 0
+  gradientMode: 0
+  eyeController: {fileID: 0}
+  clockPanel: {fileID: 0}
+  onBeginFadingIn:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteFadingIn:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1768778406}
+        m_TargetAssemblyTypeName: TypewriterText, Assembly-CSharp
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1768778404}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  onBeginFadingOut:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteFadingOut:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &42155040
 GameObject:
   m_ObjectHideFlags: 0
@@ -434,6 +511,7 @@ RectTransform:
   - {fileID: 438056179}
   - {fileID: 960187469}
   - {fileID: 722318}
+  - {fileID: 999109052}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1473,7 +1551,147 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 985466874}
   m_OnClick:
     m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 722322}
+        m_TargetAssemblyTypeName: FadeBehaviour, Assembly-CSharp
+        m_MethodName: BeginFadingIn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!1 &999109051
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 999109052}
+  - component: {fileID: 999109056}
+  - component: {fileID: 999109055}
+  - component: {fileID: 999109054}
+  - component: {fileID: 999109053}
+  m_Layer: 5
+  m_Name: Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &999109052
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999109051}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 291613384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &999109053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999109051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f425c39b5ae197145ba857d42c663c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeBehaviour
+  selectType: 0
+  fadingPanel: {fileID: 999109054}
+  modifyOtherCanvasGroup: 1
+  inOut: 0
+  onStart: 1
+  startFadeIn: 0
+  startFadeOut: 1
+  fadingSpeed: 1
+  delay: 0
+  endDelay: 0
+  selectEase: 0
+  fadingPanelPosition: 0
+  gradientMode: 0
+  eyeController: {fileID: 0}
+  clockPanel: {fileID: 0}
+  onBeginFadingIn:
+    m_PersistentCalls:
       m_Calls: []
+  onCompleteFadingIn:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeginFadingOut:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteFadingOut:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!225 &999109054
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999109051}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &999109055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999109051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &999109056
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999109051}
+  m_CullTransparentMesh: 1
 --- !u!43 &1049506746
 Mesh:
   m_ObjectHideFlags: 0
@@ -1652,6 +1870,51 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1386496774
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1386496776}
+  - component: {fileID: 1386496775}
+  m_Layer: 0
+  m_Name: Scene Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1386496775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386496774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4736537bff21c1a42b9fd4147ad29d80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneManager
+  targetSceneName: Day 1
+--- !u!4 &1386496776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386496774}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.12553, y: -2.35038, z: 11.06997}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1463983209
 GameObject:
   m_ObjectHideFlags: 0
@@ -1743,6 +2006,8 @@ GameObject:
   - component: {fileID: 1586381639}
   - component: {fileID: 1586381638}
   - component: {fileID: 1586381637}
+  - component: {fileID: 1586381641}
+  - component: {fileID: 1586381640}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -1812,7 +2077,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1586381638}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1386496775}
+        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
+        m_MethodName: LoadTargetScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1586381638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1913,6 +2190,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1586381635}
   m_CullTransparentMesh: 1
+--- !u!114 &1586381640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586381635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f425c39b5ae197145ba857d42c663c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeBehaviour
+  selectType: 0
+  fadingPanel: {fileID: 1586381641}
+  modifyOtherCanvasGroup: 1
+  inOut: 0
+  onStart: 0
+  startFadeIn: 0
+  startFadeOut: 0
+  fadingSpeed: 2
+  delay: 0
+  endDelay: 0
+  selectEase: 0
+  fadingPanelPosition: 0
+  gradientMode: 0
+  eyeController: {fileID: 0}
+  clockPanel: {fileID: 0}
+  onBeginFadingIn:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteFadingIn:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeginFadingOut:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteFadingOut:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!225 &1586381641
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586381635}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1768778402
 GameObject:
   m_ObjectHideFlags: 0
@@ -1924,6 +2252,7 @@ GameObject:
   - component: {fileID: 1768778403}
   - component: {fileID: 1768778405}
   - component: {fileID: 1768778404}
+  - component: {fileID: 1768778406}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1948,7 +2277,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -355, y: 0}
-  m_SizeDelta: {x: 1057.3, y: 903.4}
+  m_SizeDelta: {x: 1057.3, y: 209.8367}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1768778404
 MonoBehaviour:
@@ -1957,7 +2286,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1768778402}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
@@ -2011,7 +2340,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2056,6 +2385,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1768778402}
   m_CullTransparentMesh: 1
+--- !u!114 &1768778406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1768778402}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1325e1779cfa04ea15483f7d7bd6fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypewriterText
+  tmpText: {fileID: 1768778404}
+  charactersPerSecond: 20
+  longPunctuationPause: 1
+  shortPunctuationPause: 0.15
+  autoStartOnEnable: 1
+  startDelay: 0.2
+  showCursor: 1
+  cursorSymbol: _
+  cursorBlinkRate: 2
+  keepCursorOnComplete: 0
+  audioSource: {fileID: 0}
+  typingClips: []
+  minPitch: 0.95
+  maxPitch: 1.05
+  audioInterval: 1
+  muteOnWhitespace: 1
+  onTypingStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onCharacterTyped:
+    m_PersistentCalls:
+      m_Calls: []
+  onTypingCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1586381640}
+        m_TargetAssemblyTypeName: FadeBehaviour, Assembly-CSharp
+        m_MethodName: BeginFadingIn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &1860943237
 GameObject:
   m_ObjectHideFlags: 0
@@ -2467,3 +2845,4 @@ SceneRoots:
   - {fileID: 970769279}
   - {fileID: 291613384}
   - {fileID: 1463983212}
+  - {fileID: 1386496776}
