@@ -12341,8 +12341,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 937821257}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.07984395, y: -0.90090555, z: 0.18778807, w: 0.38305345}
-  m_LocalPosition: {x: 24.006475, y: 5.8156376, z: 11.106977}
+  m_LocalRotation: {x: -0.2084828, y: -0.41432494, z: 0.098103955, w: -0.88048023}
+  m_LocalPosition: {x: 7.732708, y: -3.9830284, z: 4.621748}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12454,6 +12454,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a09296ed0bf5410cb6c0ad10159b394f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RND.Rendering.FullscreenDitherFilter
+  settings:
+    ditherIntensity: 0
+    ditherPattern: 1
+    colorMode: 0
+    pixelScale: 1
+    colorSteps: 6
+    contrast: 1
+    brightness: 0
+    halftoneAngle: 45
+    halftoneDensity: 0.25
+    halftoneSoftness: 0.08
+    inkColor: {r: 0.05, g: 0.05, b: 0.08, a: 1}
+    paperColor: {r: 0.95, g: 0.94, b: 0.9, a: 1}
+    palette0: {r: 0.06, g: 0.13, b: 0.11, a: 1}
+    palette1: {r: 0.19, g: 0.38, b: 0.19, a: 1}
+    palette2: {r: 0.55, g: 0.67, b: 0.06, a: 1}
+    palette3: {r: 0.61, g: 0.73, b: 0.06, a: 1}
+    vignetteStrength: 0
+    splitScreen: 0
+    renderPassEvent: 600
 --- !u!43 &945166736
 Mesh:
   m_ObjectHideFlags: 0
@@ -23044,7 +23064,7 @@ MonoBehaviour:
     m_Bits: 4294967295
   clickToInspect: 0
   showCursorOnStart: 0
-  interactionCamera: {fileID: 0}
+  interactionCamera: {fileID: 1572021607}
   mouseRayDistance: 100
 --- !u!114 &1750268649
 MonoBehaviour:
